@@ -1,7 +1,9 @@
 // Types from docs/base-requirements.md, section "データと制約・前提".
 
 /** 可燃 / プラスチック製容器包装 / 資源 / 不燃 */
-export type GarbageType = 'burnable' | 'plastic' | 'resource' | 'nonBurnable'
+export const GARBAGE_TYPES = ['burnable', 'plastic', 'resource', 'nonBurnable'] as const
+
+export type GarbageType = (typeof GARBAGE_TYPES)[number]
 
 export type Rule = {
   type: GarbageType

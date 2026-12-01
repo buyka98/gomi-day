@@ -1,11 +1,12 @@
 import type { Area } from '../types'
 
-// TODO(verify): Schedule copied from docs/base-requirements.md. That data came from an
-// unofficial site and has NOT been checked against Katsushika City's official
-// information (葛飾区公式). Verify before release.
+// Every entry carries a TODO(verify) until its schedule is checked against
+// Katsushika City's official information (葛飾区公式).
 //
 // Weekday: 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed, 4 = Thu, 5 = Fri, 6 = Sat
 export const areas: Area[] = [
+  // TODO(verify): Schedule copied from docs/base-requirements.md. That data came from
+  // an unofficial site and has NOT been checked against the official calendar.
   {
     id: 'kanamachi-4-5',
     name: {
