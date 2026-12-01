@@ -1,12 +1,12 @@
 // Types from docs/base-requirements.md, section "データと制約・前提".
 
 /** 可燃 / プラスチック製容器包装 / 資源 / 不燃 */
-export type GarbageType = 'burnable' | 'plastic' | 'resource' | 'nonBurnable';
+export type GarbageType = 'burnable' | 'plastic' | 'resource' | 'nonBurnable'
 
 export type Rule = {
-  type: GarbageType;
+  type: GarbageType
   /** 0 = Sunday (日) ... 6 = Saturday (土), same as Date#getDay(). */
-  weekdays: number[];
+  weekdays: number[]
   /**
    * Optional. Collect only on the Nth occurrence of the weekday in the month.
    * Example: weekdays [6] + weeksOfMonth [1, 3] = 1st and 3rd Saturday (第1・第3土曜).
@@ -14,11 +14,11 @@ export type Rule = {
    * It is not the row of the calendar grid.
    * Omitted = every week.
    */
-  weeksOfMonth?: number[];
-};
+  weeksOfMonth?: number[]
+}
 
 export type Area = {
-  id: string;
-  name: { ja: string; en: string; mn: string };
-  rules: Rule[];
-};
+  id: string
+  name: { ja: string; en: string; mn: string }
+  rules: Rule[]
+}

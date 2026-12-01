@@ -1,4 +1,4 @@
-import type { Area } from '../types';
+import type { Area } from '../types'
 
 // TODO(verify): Schedule copied from docs/base-requirements.md. That data came from an
 // unofficial site and has NOT been checked against Katsushika City's official
@@ -21,4 +21,4 @@ export const areas: Area[] = [
       { type: 'nonBurnable', weekdays: [6], weeksOfMonth: [1, 3] }, // 第1・第3土: 不燃ごみ
     ],
   },
-];
+]
