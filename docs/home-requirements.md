@@ -66,5 +66,6 @@
 
 - `src/App.tsx`：ヘッダー・地域選択・今日と明日のカード・注意文
 - `src/components/DayCard.tsx`：1日分のカード
+- `src/components/TabNav.tsx`：3つのタブ（スマホは下、PC は上。切り替えは `TabNav.css`）
 - `src/logic/schedule.ts`：`getGarbageFor`（その日のごみを判定）
 - `src/storage.ts`：地域と言語の保存・復元

@@ -24,3 +24,8 @@ export type Area = {
   name: { ja: string; en: string; mn: string }
   rules: Rule[]
 }
+
+/** The 3 nav tabs: 今日・明日 / カレンダー / 分別検索 (docs/base-requirements.md, 画面構成). */
+export const TABS = ['home', 'calendar', 'search'] as const
+
+export type Tab = (typeof TABS)[number]

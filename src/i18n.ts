@@ -1,4 +1,4 @@
-import type { GarbageType } from './types'
+import type { GarbageType, Tab } from './types'
 
 export const LANGS = ['ja', 'en', 'mn'] as const
 
@@ -16,6 +16,10 @@ type Messages = {
   none: string
   unofficial: string
   garbage: Record<GarbageType, string>
+  /** Labels on the nav tabs. Keep them short: all 3 must fit on one line on a phone. */
+  tabs: Record<Tab, string>
+  /** Shown on tabs whose screen is not built yet (F6, F8). */
+  comingSoon: string
 }
 
 export const messages: Record<Lang, Messages> = {
@@ -33,6 +37,12 @@ export const messages: Record<Lang, Messages> = {
       resource: '資源ごみ',
       nonBurnable: '不燃ごみ',
     },
+    tabs: {
+      home: '今日・明日',
+      calendar: 'カレンダー',
+      search: '分別検索',
+    },
+    comingSoon: '準備中です。',
   },
   en: {
     languageName: 'English',
@@ -48,6 +58,12 @@ export const messages: Record<Lang, Messages> = {
       resource: 'Recyclables',
       nonBurnable: 'Non-burnable',
     },
+    tabs: {
+      home: 'Today',
+      calendar: 'Calendar',
+      search: 'Search',
+    },
+    comingSoon: 'Coming soon.',
   },
   // TODO(verify): Mongolian wording not checked by a native speaker
   // (requirements: "モンゴル語のごみの名前は自分で確認する").
@@ -66,5 +82,11 @@ export const messages: Record<Lang, Messages> = {
       resource: 'Дахин боловсруулах хог',
       nonBurnable: 'Шатдаггүй хог',
     },
+    tabs: {
+      home: 'Өнөөдөр',
+      calendar: 'Хуанли',
+      search: 'Хайх',
+    },
+    comingSoon: 'Удахгүй.',
   },
 }
