@@ -1,0 +1,4 @@
+/* Line the icon up with the text next to it. */
+.garbage-icon {
+  vertical-align: -0.25em;
+}

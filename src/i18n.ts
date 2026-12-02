@@ -20,6 +20,9 @@ type Messages = {
   tabs: Record<Tab, string>
   /** Shown on tabs whose screen is not built yet (F6, F8). */
   comingSoon: string
+  /** Calendar buttons (F8), read by screen readers. */
+  prevMonth: string
+  nextMonth: string
 }
 
 export const messages: Record<Lang, Messages> = {
@@ -43,6 +46,8 @@ export const messages: Record<Lang, Messages> = {
       search: '分別検索',
     },
     comingSoon: '準備中です。',
+    prevMonth: '前の月',
+    nextMonth: '次の月',
   },
   en: {
     languageName: 'English',
@@ -64,6 +69,8 @@ export const messages: Record<Lang, Messages> = {
       search: 'Search',
     },
     comingSoon: 'Coming soon.',
+    prevMonth: 'Previous month',
+    nextMonth: 'Next month',
   },
   // TODO(verify): Mongolian wording not checked by a native speaker
   // (requirements: "モンゴル語のごみの名前は自分で確認する").
@@ -88,5 +95,7 @@ export const messages: Record<Lang, Messages> = {
       search: 'Хайх',
     },
     comingSoon: 'Удахгүй.',
+    prevMonth: 'Өмнөх сар',
+    nextMonth: 'Дараагийн сар',
   },
 }

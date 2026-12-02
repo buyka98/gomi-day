@@ -1,0 +1,68 @@
+/* F8: month calendar */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.cal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cal-header button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #888;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 7 columns = Mon..Sun */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.cal-cell {
+  min-height: 3rem;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.cal-day {
+  font-size: 0.95rem;
+}
+
+/* Today stands out. */
+.cal-today {
+  outline: 2px solid #222;
+}
+
+.cal-today .cal-day {
+  font-weight: 700;
+}
+
+.cal-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1;
+}

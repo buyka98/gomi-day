@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import './App.css'
-import { DayCard } from './components/DayCard'
+import { Calendar } from './components/Calendar'
+import { Home } from './components/Home'
 import { TabNav } from './components/TabNav'
 import { areas } from './data/areas'
 import { LANGS, messages, type Lang } from './i18n'
-import { addDays } from './logic/schedule'
 import { STORAGE_KEYS, loadChoice, saveChoice } from './storage'
 import type { Tab } from './types'
 
@@ -33,7 +33,6 @@ export default function App() {
 
   const t = messages[lang]
   const area = areas.find((a) => a.id === areaId) ?? areas[0]
-  const today = new Date()
 
   return (
     <div lang={lang}>
@@ -58,25 +57,13 @@ export default function App() {
         </header>
 
         {tab === 'home' ? (
-          <>
-            {/* F1: area select */}
-            <label className="area">
-              {t.area}
-              <select value={area.id} onChange={(e) => changeArea(e.target.value)}>
-                {areas.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.name[lang]}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {/* F2: today and tomorrow */}
-            <DayCard label={t.today} date={today} area={area} lang={lang} />
-            <DayCard label={t.tomorrow} date={addDays(today, 1)} area={area} lang={lang} />
-          </>
+          // F1, F2: area select and today/tomorrow
+          <Home area={area} lang={lang} onAreaChange={changeArea} />
+        ) : tab === 'calendar' ? (
+          // F8: this month's calendar for the chosen area
+          <Calendar area={area} lang={lang} />
         ) : (
-          // F8 (calendar) and F6 (search) are not built yet.
+          // F6 (search) is not built yet.
           <section className="coming-soon">
             <h2>{t.tabs[tab]}</h2>
             <p>{t.comingSoon}</p>
