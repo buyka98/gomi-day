@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import { Calendar } from './components/Calendar'
 import { DayCard } from './components/DayCard'
 import { TabNav } from './components/TabNav'
 import { areas } from './data/areas'
@@ -75,8 +76,11 @@ export default function App() {
             <DayCard label={t.today} date={today} area={area} lang={lang} />
             <DayCard label={t.tomorrow} date={addDays(today, 1)} area={area} lang={lang} />
           </>
+        ) : tab === 'calendar' ? (
+          // F8: this month's calendar for the chosen area
+          <Calendar area={area} lang={lang} />
         ) : (
-          // F8 (calendar) and F6 (search) are not built yet.
+          // F6 (search) is not built yet.
           <section className="coming-soon">
             <h2>{t.tabs[tab]}</h2>
             <p>{t.comingSoon}</p>

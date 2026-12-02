@@ -1,15 +1,8 @@
 import { messages, type Lang } from '../i18n'
 import { getGarbageFor } from '../logic/schedule'
-import type { Area, GarbageType } from '../types'
+import type { Area } from '../types'
+import { GarbageIcon } from './GarbageIcon'
 import './DayCard.css'
-
-/** F3: an icon per garbage type. The color comes from DayCard.css (.garbage--<type>). */
-const ICONS: Record<GarbageType, string> = {
-  burnable: '🔥',
-  plastic: '🧴',
-  resource: '♻️',
-  nonBurnable: '🔩',
-}
 
 type DayCardProps = {
   /** "Today" or "Tomorrow", already translated. */
@@ -40,7 +33,10 @@ export function DayCard({ label, date, area, lang }: DayCardProps) {
         <ul className="garbage-list">
           {types.map((type) => (
             <li key={type} className={`garbage garbage--${type}`}>
-              <span aria-hidden="true">{ICONS[type]}</span> {t.garbage[type]}
+              <span aria-hidden="true">
+                <GarbageIcon type={type} />
+              </span>{' '}
+              {t.garbage[type]}
             </li>
           ))}
         </ul>
