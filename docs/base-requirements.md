@@ -7,7 +7,7 @@ Dec 2, 2026
 画面ごとの詳細は次のファイルに書く。
 
 - ホーム（今日・明日）：[home-requirements.md](home-requirements.md)
-- カレンダー：calendar-requirements.md（未作成）
+- カレンダー：[calendar-requirements.md](calendar-requirements.md)
 - 分別検索：search-requirements.md（未作成）
 
 ## 目的と対象ユーザー
