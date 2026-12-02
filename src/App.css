@@ -1,0 +1,66 @@
+/* Mobile first: one narrow column, centered on wider screens. */
+.app {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* F4: language buttons */
+.langs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lang {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #888;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lang[aria-pressed='true'] {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+
+/* F1: area select */
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.area select {
+  padding: 0.6rem;
+  font: inherit;
+  font-weight: normal;
+  border: 1px solid #888;
+  border-radius: 0.5rem;
+}
+
+.unofficial {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}

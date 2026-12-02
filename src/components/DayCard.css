@@ -1,0 +1,56 @@
+/* F2: today / tomorrow cards */
+.day {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+}
+
+.day h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.date {
+  font-size: 0.9rem;
+  font-weight: normal;
+  color: #666;
+}
+
+.none {
+  margin: 0;
+  color: #666;
+}
+
+.garbage-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* F3: one color per garbage type (dark enough for white text). */
+.garbage {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.garbage--burnable {
+  background: #c62828; /* red */
+}
+
+.garbage--plastic {
+  background: #b45309; /* orange */
+}
+
+.garbage--resource {
+  background: #2e7d32; /* green */
+}
+
+.garbage--nonBurnable {
+  background: #1565c0; /* blue */
+}
