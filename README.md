@@ -2,6 +2,8 @@
 
 A web app that tells residents of Katsushika City (葛飾区) which garbage goes out today and tomorrow in their area. It is available in Japanese, English and Mongolian.
 
+**Live:** https://gomi-day.vercel.app
+
 > Unofficial. Always check the official Katsushika City collection calendar.
 
 Requirements: [docs/base-requirements.md](docs/base-requirements.md)
@@ -37,6 +39,8 @@ npm install
 ## 日本語
 
 葛飾区に住む人が、自分の地域で今日と明日どのごみを出せるかが分かる Web アプリです。日本語・English・Монгол に対応しています。
+
+**公開URL：** https://gomi-day.vercel.app
 
 > 非公式です。必ず葛飾区の公式の収集カレンダーも確認してください。
 
