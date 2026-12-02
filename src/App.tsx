@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import './App.css'
 import { DayCard } from './components/DayCard'
+import { TabNav } from './components/TabNav'
 import { areas } from './data/areas'
 import { LANGS, messages, type Lang } from './i18n'
 import { addDays } from './logic/schedule'
 import { STORAGE_KEYS, loadChoice, saveChoice } from './storage'
+import type { Tab } from './types'
 
 const AREA_IDS = areas.map((a) => a.id)
 
@@ -16,6 +18,8 @@ export default function App() {
   const [areaId, setAreaId] = useState(() =>
     loadChoice(localStorage, STORAGE_KEYS.area, AREA_IDS, AREA_IDS[0]),
   )
+  // Not saved: the app always opens on 今日・明日 (docs/home-requirements.md).
+  const [tab, setTab] = useState<Tab>('home')
 
   function changeLang(next: Lang) {
     setLang(next)
@@ -32,42 +36,55 @@ export default function App() {
   const today = new Date()
 
   return (
-    <main className="app" lang={lang}>
-      <header className="header">
-        <h1>Gomi Day</h1>
-        {/* F4: language switch */}
-        <div className="langs" role="group" aria-label="Language">
-          {LANGS.map((l) => (
-            <button
-              key={l}
-              type="button"
-              className="lang"
-              aria-pressed={l === lang}
-              onClick={() => changeLang(l)}
-            >
-              {messages[l].languageName}
-            </button>
-          ))}
-        </div>
-      </header>
+    <div lang={lang}>
+      <TabNav current={tab} lang={lang} onChange={setTab} />
+      <main className="app">
+        <header className="header">
+          <h1>Gomi Day</h1>
+          {/* F4: language switch */}
+          <div className="langs" role="group" aria-label="Language">
+            {LANGS.map((l) => (
+              <button
+                key={l}
+                type="button"
+                className="lang"
+                aria-pressed={l === lang}
+                onClick={() => changeLang(l)}
+              >
+                {messages[l].languageName}
+              </button>
+            ))}
+          </div>
+        </header>
 
-      {/* F1: area select */}
-      <label className="area">
-        {t.area}
-        <select value={area.id} onChange={(e) => changeArea(e.target.value)}>
-          {areas.map((a) => (
-            <option key={a.id} value={a.id}>
-              {a.name[lang]}
-            </option>
-          ))}
-        </select>
-      </label>
+        {tab === 'home' ? (
+          <>
+            {/* F1: area select */}
+            <label className="area">
+              {t.area}
+              <select value={area.id} onChange={(e) => changeArea(e.target.value)}>
+                {areas.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name[lang]}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-      {/* F2: today and tomorrow */}
-      <DayCard label={t.today} date={today} area={area} lang={lang} />
-      <DayCard label={t.tomorrow} date={addDays(today, 1)} area={area} lang={lang} />
+            {/* F2: today and tomorrow */}
+            <DayCard label={t.today} date={today} area={area} lang={lang} />
+            <DayCard label={t.tomorrow} date={addDays(today, 1)} area={area} lang={lang} />
+          </>
+        ) : (
+          // F8 (calendar) and F6 (search) are not built yet.
+          <section className="coming-soon">
+            <h2>{t.tabs[tab]}</h2>
+            <p>{t.comingSoon}</p>
+          </section>
+        )}
 
-      <p className="unofficial">{t.unofficial}</p>
-    </main>
+        <p className="unofficial">{t.unofficial}</p>
+      </main>
+    </div>
   )
 }

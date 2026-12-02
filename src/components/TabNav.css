@@ -1,0 +1,73 @@
+/* Mobile first: a bar fixed to the bottom of the screen, 3 equal tabs. */
+.tabnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  /* Room for the iPhone home bar. */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.tab {
+  flex: 1;
+  max-width: 10rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.25rem;
+  border: none;
+  border-top: 3px solid transparent;
+  background: transparent;
+  color: #666;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.tab-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* The selected tab gets a different color (requirements: 選んでいるタブは色を変えて表示する). */
+.tab[aria-current='page'] {
+  color: #222;
+  font-weight: 700;
+  border-top-color: #222;
+}
+
+/* Wide screens (PC): the same tabs at the top, icon and label side by side. */
+@media (min-width: 48rem) {
+  .tabnav {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    border-top: none;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0;
+  }
+
+  .tab {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-top: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .tab-icon {
+    font-size: 1.2rem;
+  }
+
+  .tab[aria-current='page'] {
+    border-bottom-color: #222;
+  }
+}
