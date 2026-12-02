@@ -1,0 +1,15 @@
+/* F1: area select */
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.area select {
+  padding: 0.6rem;
+  font: inherit;
+  font-weight: normal;
+  border: 1px solid #888;
+  border-radius: 0.5rem;
+}
