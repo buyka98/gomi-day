@@ -2,21 +2,13 @@ import { useState } from 'react'
 import { messages, type Lang } from '../i18n'
 import { getGarbageFor } from '../logic/schedule'
 import type { Area } from '../types'
+import { isSameDay } from '../utils/date'
 import { GarbageIcon } from './GarbageIcon'
 import './Calendar.css'
 
 type CalendarProps = {
   area: Area
   lang: Lang
-}
-
-/** True if both dates are the same day. */
-function isSameDay(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  )
 }
 
 /** F8: one month of garbage days for an area. */

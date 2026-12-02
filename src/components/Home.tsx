@@ -1,7 +1,7 @@
 import { areas } from '../data/areas'
 import { messages, type Lang } from '../i18n'
-import { addDays } from '../logic/schedule'
 import type { Area } from '../types'
+import { addDays } from '../utils/date'
 import { DayCard } from './DayCard'
 import './Home.css'
 
